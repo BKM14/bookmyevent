@@ -1,11 +1,8 @@
-package com.bfhl.bookmyevent.models;
+package com.bfhl.bookmyevent.domain.models;
 
-import com.bfhl.bookmyevent.models.enums.Role;
+import com.bfhl.bookmyevent.domain.enums.Role;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 import org.jspecify.annotations.NonNull;
@@ -19,10 +16,12 @@ import java.util.UUID;
 
 @Table(name = "users")
 @Entity
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+@ToString(exclude = "passwordHash")
 public class User implements UserDetails {
 
     @Id
@@ -69,6 +68,6 @@ public class User implements UserDetails {
 
     @Override
     public @NonNull String getUsername() {
-        return email;
+        return id.toString();
     }
 }

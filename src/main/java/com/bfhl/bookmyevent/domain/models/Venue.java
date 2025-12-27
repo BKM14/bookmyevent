@@ -1,4 +1,4 @@
-package com.bfhl.bookmyevent.models;
+package com.bfhl.bookmyevent.domain.models;
 
 import jakarta.persistence.*;
 import lombok.*;

@@ -1,6 +1,6 @@
-package com.bfhl.bookmyevent.models;
+package com.bfhl.bookmyevent.domain.models;
 
-import com.bfhl.bookmyevent.models.enums.BookingStatus;
+import com.bfhl.bookmyevent.domain.enums.BookingStatus;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;

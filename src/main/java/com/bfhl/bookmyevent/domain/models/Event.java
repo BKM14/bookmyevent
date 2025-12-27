@@ -1,8 +1,8 @@
-package com.bfhl.bookmyevent.models;
+package com.bfhl.bookmyevent.domain.models;
 
-import com.bfhl.bookmyevent.models.enums.Genre;
-import com.bfhl.bookmyevent.models.enums.Language;
-import com.bfhl.bookmyevent.models.enums.Rating;
+import com.bfhl.bookmyevent.domain.enums.Genre;
+import com.bfhl.bookmyevent.domain.enums.Language;
+import com.bfhl.bookmyevent.domain.enums.Rating;
 import jakarta.persistence.*;
 import lombok.*;
 

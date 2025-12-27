@@ -1,6 +1,6 @@
-package com.bfhl.bookmyevent.models;
+package com.bfhl.bookmyevent.domain.models;
 
-import com.bfhl.bookmyevent.models.enums.SeatCategory;
+import com.bfhl.bookmyevent.domain.enums.SeatCategory;
 import jakarta.persistence.*;
 import lombok.*;
 

@@ -1,4 +1,4 @@
-package com.bfhl.bookmyevent.mappers;
+package com.bfhl.bookmyevent.mapper;
 
 public interface Mapper<Entity, Dto> {
 

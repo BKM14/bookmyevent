@@ -1,4 +1,4 @@
-package com.bfhl.bookmyevent.models.enums;
+package com.bfhl.bookmyevent.domain.enums;
 
 public enum BookingStatus {
     INITIATED,
