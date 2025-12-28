@@ -37,8 +37,7 @@ public class AuthenticationController {
     public ResponseEntity<UserResponseDto> register(@Valid @RequestBody RegisterUserDto registerUserDto) {
         User user = userRegisterMapper.mapToEntity(registerUserDto);
         User savedUser = authenticationService.registerUser(user, registerUserDto.getPassword());
-        System.out.println(savedUser);
-        System.out.println(userResponseMapper.mapToDto(savedUser).toString());
+        
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(userResponseMapper.mapToDto(savedUser));

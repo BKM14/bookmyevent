@@ -1,11 +1,14 @@
 package com.bfhl.bookmyevent.controller;
 
+import com.bfhl.bookmyevent.domain.dtos.UpdateUserDto;
 import com.bfhl.bookmyevent.domain.dtos.UserResponseDto;
 import com.bfhl.bookmyevent.domain.models.User;
 import com.bfhl.bookmyevent.mapper.impl.UserResponseMapper;
 import com.bfhl.bookmyevent.service.UserService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
@@ -26,6 +29,12 @@ public class UserController {
     public ResponseEntity<UserResponseDto> getUserById(@PathVariable("id") UUID id) {
         User response = userService.findUser(id);
         return new ResponseEntity<>(userResponseMapper.mapToDto(response), HttpStatus.FOUND);
+    }
+
+    @PatchMapping("/update")
+    public ResponseEntity<UserResponseDto> partialUpdate(@AuthenticationPrincipal User user,  @Valid  @RequestBody UpdateUserDto updateUserDto) {
+        User updatedUser = userService.updateUser(user.getId(), updateUserDto);
+        return ResponseEntity.status(HttpStatus.OK).body(userResponseMapper.mapToDto(updatedUser));
     }
 
 }

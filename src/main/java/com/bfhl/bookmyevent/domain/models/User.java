@@ -14,7 +14,12 @@ import java.util.Date;
 import java.util.List;
 import java.util.UUID;
 
-@Table(name = "users")
+@Table(name = "users",
+        uniqueConstraints = {
+                @UniqueConstraint(name = "uq_users_email", columnNames = "email"),
+                @UniqueConstraint(name = "uq_users_mobile", columnNames = "mobile")
+        }
+)
 @Entity
 @Getter
 @Setter
@@ -32,10 +37,10 @@ public class User implements UserDetails {
     @Column(nullable = false)
     private String fullName;
 
-    @Column(unique = true, nullable = false)
+    @Column(nullable = false)
     private String email;
 
-    @Column(unique = true, nullable = false)
+    @Column(nullable = false)
     private String mobile;
 
     @Column(nullable = false)
