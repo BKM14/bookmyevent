@@ -33,7 +33,7 @@ public class UserService {
             if (userRepository.findByEmail(updateUserDto.getEmail()).isPresent()) throw new EmailAlreadyExistsException(updateUserDto.getEmail());
             existingUser.setEmail(updateUserDto.getEmail());
         }
-        if (updateUserDto.getMobile() != null) {
+        if (updateUserDto.getMobile() != null && !existingUser.getMobile().equals(updateUserDto.getMobile())) {
             if (userRepository.findByMobile(updateUserDto.getMobile()).isPresent()) throw new MobileAlreadyExistsException(updateUserDto.getMobile());
             existingUser.setMobile(updateUserDto.getMobile());
         }
