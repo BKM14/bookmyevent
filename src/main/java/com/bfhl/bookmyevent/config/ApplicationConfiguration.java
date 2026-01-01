@@ -1,6 +1,7 @@
 package com.bfhl.bookmyevent.config;
 
 import com.bfhl.bookmyevent.repository.UserRepository;
+import com.bfhl.bookmyevent.util.StringToUuid;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -27,11 +28,7 @@ public class ApplicationConfiguration {
     UserDetailsService userDetailsService() {
         return userId -> {
             UUID uuid;
-            try {
-                uuid = UUID.fromString(userId);
-            } catch (IllegalArgumentException ex) {
-                throw new UsernameNotFoundException("Invalid userId UUID: " + userId);
-            }
+            uuid = StringToUuid.convertToUuidOrThrow(userId);
 
             return userRepository.findById(uuid)
                     .orElseThrow(() ->

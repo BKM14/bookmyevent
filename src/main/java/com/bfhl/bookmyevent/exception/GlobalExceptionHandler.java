@@ -67,4 +67,11 @@ public class GlobalExceptionHandler {
                 .body(new ApiError(ex.getMessage(), httpStatus.value()));
     }
 
+    @ExceptionHandler(VenueNotFoundException.class)
+    public ResponseEntity<ApiError> handleVenueNotFound(VenueNotFoundException ex) {
+        HttpStatus httpStatus = HttpStatus.NOT_FOUND;
+        return ResponseEntity.status(httpStatus)
+                .body(new ApiError(ex.getMessage(), httpStatus.value()));
+    }
+
 }
