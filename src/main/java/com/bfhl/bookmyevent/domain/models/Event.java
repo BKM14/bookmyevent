@@ -40,6 +40,6 @@ public class Event {
     private Rating rating;
 
     @Column(nullable = false)
-    private int durationMinutes;
+    private Integer durationMinutes;
 
 }

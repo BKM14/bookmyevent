@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Entity
-@Table(name = "shows", uniqueConstraints = @UniqueConstraint(columnNames = {"auditorium_id", "start_time"}))
+@Table(name = "shows", uniqueConstraints = @UniqueConstraint(columnNames = {"auditorium_id", "start_time", "end_time"}))
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
@@ -30,6 +30,9 @@ public class Show {
 
     @Column(nullable = false, name = "start_time")
     private LocalDateTime startTime;
+
+    @Column(nullable = false, name = "end_time")
+    private LocalDateTime endTime;
 
     private boolean bookingOpen = false;
 

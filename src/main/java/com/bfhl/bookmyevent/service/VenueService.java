@@ -39,8 +39,8 @@ public class VenueService {
 
     @Transactional
     public void deleteVenue(UUID venueId) {
-        Venue existingVenue = getVenueOrThrow(venueId);
-        venueRepository.delete(existingVenue);
+        if (!venueRepository.existsById(venueId)) throw new VenueNotFoundException(venueId);
+        venueRepository.deleteById(venueId);
     }
 
     public Venue getVenueOrThrow(UUID venueId) {

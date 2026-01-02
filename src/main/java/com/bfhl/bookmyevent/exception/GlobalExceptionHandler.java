@@ -4,11 +4,15 @@ import com.bfhl.bookmyevent.exception.user.*;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import tools.jackson.databind.exc.InvalidFormatException;
 
+import java.util.Arrays;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -78,4 +82,57 @@ public class GlobalExceptionHandler {
                 .body(new ApiError(ex.getMessage(), httpStatus.value()));
     }
 
+    @ExceptionHandler(EventNotFoundException.class)
+    public ResponseEntity<ApiError> handleEventNotFound(EventNotFoundException ex) {
+        HttpStatus httpStatus = HttpStatus.NOT_FOUND;
+        return ResponseEntity.status(httpStatus)
+                .body(new ApiError(ex.getMessage(), httpStatus.value()));
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<ApiError> handleInvalidEnum(HttpMessageNotReadableException ex) {
+
+        Throwable cause = ex.getCause();
+        if (cause instanceof InvalidFormatException ife &&
+                ife.getTargetType().isEnum()) {
+
+            Class<?> enumType = ife.getTargetType();
+            String allowedValues = Arrays.stream(enumType.getEnumConstants())
+                    .map(Object::toString)
+                    .collect(Collectors.joining(", "));
+
+            return ResponseEntity.badRequest().body(
+                    new ApiError(
+                            "Invalid value for field '%s'. Allowed values: %s"
+                                    .formatted(ife.getPath().get(0), allowedValues)
+                            , HttpStatus.BAD_REQUEST.value()
+                    )
+            );
+        }
+
+        return ResponseEntity.badRequest().body(
+                new ApiError("Request body is invalid", HttpStatus.BAD_REQUEST.value())
+        );
+    }
+
+    @ExceptionHandler(ShowNotFoundException.class)
+    public ResponseEntity<ApiError> handleShowNotFound(ShowNotFoundException ex) {
+        HttpStatus httpStatus = HttpStatus.NOT_FOUND;
+        return ResponseEntity.status(httpStatus)
+                .body(new ApiError(ex.getMessage(), httpStatus.value()));
+    }
+
+    @ExceptionHandler(ShowTimeConflictException.class)
+    public ResponseEntity<ApiError> handleShowTimeConflict(ShowTimeConflictException ex) {
+        HttpStatus httpStatus = HttpStatus.CONFLICT;
+        return ResponseEntity.status(httpStatus)
+                .body(new ApiError(ex.getMessage(), httpStatus.value()));
+    }
+
+    @ExceptionHandler(ShowTimeInPastException.class)
+    public ResponseEntity<ApiError> handleShowTimeInPast(ShowTimeInPastException ex) {
+        HttpStatus httpStatus = HttpStatus.BAD_REQUEST;
+        return ResponseEntity.status(httpStatus)
+                .body(new ApiError(ex.getMessage(), httpStatus.value()));
+    }
 }

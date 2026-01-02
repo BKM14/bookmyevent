@@ -51,7 +51,7 @@ public class AuditoriumService {
     }
 
     public void deleteAuditorium(UUID id) {
-        getAuditoriumOrThrow(id);
+        if (!auditoriumRepository.existsById(id)) throw new AuditoriumNotFoundException(id);
         auditoriumRepository.deleteById(id);
     }
 
