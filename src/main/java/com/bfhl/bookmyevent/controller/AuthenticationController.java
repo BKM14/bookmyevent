@@ -2,7 +2,7 @@ package com.bfhl.bookmyevent.controller;
 
 import com.bfhl.bookmyevent.domain.dtos.LoginUserDto;
 import com.bfhl.bookmyevent.domain.dtos.RegisterUserDto;
-import com.bfhl.bookmyevent.domain.dtos.UserResponseDto;
+import com.bfhl.bookmyevent.domain.response.UserResponse;
 import com.bfhl.bookmyevent.domain.models.User;
 import com.bfhl.bookmyevent.domain.response.LoginResponse;
 import com.bfhl.bookmyevent.mapper.impl.UserLoginMapper;
@@ -34,7 +34,7 @@ public class AuthenticationController {
     }
 
     @PostMapping(path = "/register")
-    public ResponseEntity<UserResponseDto> register(@Valid @RequestBody RegisterUserDto registerUserDto) {
+    public ResponseEntity<UserResponse> register(@Valid @RequestBody RegisterUserDto registerUserDto) {
         User user = userRegisterMapper.mapToEntity(registerUserDto);
         User savedUser = authenticationService.registerUser(user, registerUserDto.getPassword());
         

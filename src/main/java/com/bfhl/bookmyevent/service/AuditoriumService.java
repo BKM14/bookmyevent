@@ -1,0 +1,61 @@
+package com.bfhl.bookmyevent.service;
+
+import com.bfhl.bookmyevent.domain.dtos.CreateAuditoriumDto;
+import com.bfhl.bookmyevent.domain.models.Auditorium;
+import com.bfhl.bookmyevent.domain.models.Venue;
+import com.bfhl.bookmyevent.exception.VenueNotFoundException;
+import com.bfhl.bookmyevent.exception.user.AuditoriumNotFoundException;
+import com.bfhl.bookmyevent.mapper.impl.CreateAuditoriumMapper;
+import com.bfhl.bookmyevent.repository.AuditoriumRepository;
+import com.bfhl.bookmyevent.repository.VenueRepository;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.UUID;
+
+@Service
+public class AuditoriumService {
+
+    private final AuditoriumRepository auditoriumRepository;
+    private final VenueRepository venueRepository;
+    private final CreateAuditoriumMapper createAuditoriumMapper;
+
+    public AuditoriumService(AuditoriumRepository auditoriumRepository, VenueRepository venueRepository, CreateAuditoriumMapper createAuditoriumMapper) {
+        this.auditoriumRepository = auditoriumRepository;
+        this.venueRepository = venueRepository;
+        this.createAuditoriumMapper = createAuditoriumMapper;
+    }
+
+    public Auditorium createAuditorium(CreateAuditoriumDto createAuditoriumDto) {
+        Venue venue = getVenueOrThrow(createAuditoriumDto.getVenueId());
+        Auditorium auditorium = createAuditoriumMapper.mapToEntity(createAuditoriumDto);
+        auditorium.setId(null);
+        auditorium.setVenue(venue);
+        return auditoriumRepository.save(auditorium);
+    }
+
+    public List<Auditorium> getAuditoriumsByVenue(UUID venueId) {
+        return auditoriumRepository.findAllByVenue_Id(venueId);
+    }
+
+    public Auditorium patchAuditorium(UUID id, Auditorium auditorium) {
+        Auditorium existingAuditorium = getAuditoriumOrThrow(id);
+        if (auditorium.getName() != null) existingAuditorium.setName(auditorium.getName());
+        if (auditorium.getTotalSeats() != null) existingAuditorium.setTotalSeats(auditorium.getTotalSeats());
+
+        return auditoriumRepository.save(existingAuditorium);
+    }
+
+    private Venue getVenueOrThrow(UUID venueId) {
+        return venueRepository.findById(venueId).orElseThrow(() -> new VenueNotFoundException(venueId));
+    }
+
+    public void deleteAuditorium(UUID id) {
+        getAuditoriumOrThrow(id);
+        auditoriumRepository.deleteById(id);
+    }
+
+    private Auditorium getAuditoriumOrThrow(UUID auditoriumId) {
+        return auditoriumRepository.findById(auditoriumId).orElseThrow(() -> new AuditoriumNotFoundException(auditoriumId));
+    }
+}

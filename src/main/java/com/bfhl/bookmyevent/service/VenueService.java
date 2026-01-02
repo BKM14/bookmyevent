@@ -43,7 +43,7 @@ public class VenueService {
         venueRepository.delete(existingVenue);
     }
 
-    private Venue getVenueOrThrow(UUID venueId) {
+    public Venue getVenueOrThrow(UUID venueId) {
         return venueRepository.findById(venueId).orElseThrow(() -> new VenueNotFoundException(venueId));
     }
 }

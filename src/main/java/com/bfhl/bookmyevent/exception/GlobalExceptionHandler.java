@@ -1,9 +1,6 @@
 package com.bfhl.bookmyevent.exception;
 
-import com.bfhl.bookmyevent.exception.user.EmailAlreadyExistsException;
-import com.bfhl.bookmyevent.exception.user.EmailNotFoundException;
-import com.bfhl.bookmyevent.exception.user.MobileAlreadyExistsException;
-import com.bfhl.bookmyevent.exception.user.UserNotFoundException;
+import com.bfhl.bookmyevent.exception.user.*;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -69,6 +66,13 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(VenueNotFoundException.class)
     public ResponseEntity<ApiError> handleVenueNotFound(VenueNotFoundException ex) {
+        HttpStatus httpStatus = HttpStatus.NOT_FOUND;
+        return ResponseEntity.status(httpStatus)
+                .body(new ApiError(ex.getMessage(), httpStatus.value()));
+    }
+
+    @ExceptionHandler(AuditoriumNotFoundException.class)
+    public ResponseEntity<ApiError> handleAuditoriumNotFound(AuditoriumNotFoundException ex) {
         HttpStatus httpStatus = HttpStatus.NOT_FOUND;
         return ResponseEntity.status(httpStatus)
                 .body(new ApiError(ex.getMessage(), httpStatus.value()));

@@ -30,5 +30,5 @@ public class Auditorium {
     private Venue venue;
 
     @Column(nullable = false)
-    private int totalSeats;
+    private Integer totalSeats;
 }

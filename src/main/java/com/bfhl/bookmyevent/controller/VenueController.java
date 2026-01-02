@@ -2,11 +2,14 @@ package com.bfhl.bookmyevent.controller;
 
 import com.bfhl.bookmyevent.domain.dtos.PatchVenueDto;
 import com.bfhl.bookmyevent.domain.dtos.RegisterVenueDto;
-import com.bfhl.bookmyevent.domain.dtos.VenueResponseDto;
+import com.bfhl.bookmyevent.domain.response.AuditoriumResponse;
+import com.bfhl.bookmyevent.domain.response.VenueResponse;
 import com.bfhl.bookmyevent.domain.models.Venue;
+import com.bfhl.bookmyevent.mapper.impl.AuditoriumResponseMapper;
 import com.bfhl.bookmyevent.mapper.impl.VenueCreateMapper;
 import com.bfhl.bookmyevent.mapper.impl.VenuePatchMapper;
 import com.bfhl.bookmyevent.mapper.impl.VenueResponseMapper;
+import com.bfhl.bookmyevent.service.AuditoriumService;
 import com.bfhl.bookmyevent.service.VenueService;
 import com.bfhl.bookmyevent.util.StringToUuid;
 import jakarta.validation.Valid;
@@ -17,6 +20,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -28,26 +32,30 @@ public class VenueController {
     private final VenueCreateMapper venueCreateMapper;
     private final VenueResponseMapper venueResponseMapper;
     private final VenuePatchMapper venuePatchMapper;
+    private final AuditoriumResponseMapper auditoriumResponseMapper;
+    private final AuditoriumService auditoriumService;
 
 
-    public VenueController(VenueService venueService, VenueCreateMapper venueCreateMapper, VenueResponseMapper venueResponseMapper, VenuePatchMapper venuePatchMapper) {
+    public VenueController(VenueService venueService, VenueCreateMapper venueCreateMapper, VenueResponseMapper venueResponseMapper, VenuePatchMapper venuePatchMapper, AuditoriumResponseMapper auditoriumResponseMapper, AuditoriumService auditoriumService) {
         this.venueService = venueService;
         this.venueCreateMapper = venueCreateMapper;
         this.venueResponseMapper = venueResponseMapper;
         this.venuePatchMapper = venuePatchMapper;
+        this.auditoriumResponseMapper = auditoriumResponseMapper;
+        this.auditoriumService = auditoriumService;
     }
 
     @PreAuthorize("hasRole('ADMIN')")
     @PostMapping("/register")
-    public ResponseEntity<VenueResponseDto> registerVenue(@Valid @RequestBody RegisterVenueDto registerVenueDto) {
+    public ResponseEntity<VenueResponse> registerVenue(@Valid @RequestBody RegisterVenueDto registerVenueDto) {
         Venue venue =  venueCreateMapper.mapToEntity(registerVenueDto);
         Venue response = venueService.createVenue(venue);
         return ResponseEntity.status(HttpStatus.CREATED).body(venueResponseMapper.mapToDto(response));
     }
 
     @GetMapping
-    public ResponseEntity<Page<VenueResponseDto>> paginatedVenues(Pageable pageable) {
-        Page<VenueResponseDto> venues = venueService.listPaginatedVenues(pageable).map(venueResponseMapper::mapToDto);
+    public ResponseEntity<Page<VenueResponse>> paginatedVenues(Pageable pageable) {
+        Page<VenueResponse> venues = venueService.listPaginatedVenues(pageable).map(venueResponseMapper::mapToDto);
         return ResponseEntity.status(HttpStatus.OK).body(venues);
     }
 
@@ -61,10 +69,19 @@ public class VenueController {
 
     @PatchMapping(path = "/{id}")
     @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<VenueResponseDto> patchVenue(@Valid @RequestBody PatchVenueDto patchVenueDto, @PathVariable("id") String id) {
+    public ResponseEntity<VenueResponse> patchVenue(@Valid @RequestBody PatchVenueDto patchVenueDto, @PathVariable("id") String id) {
         UUID uuid = StringToUuid.convertToUuidOrThrow(id);
         Venue response = venueService.patchVenue(uuid, venuePatchMapper.mapToEntity(patchVenueDto));
         return ResponseEntity.status(HttpStatus.OK).body(venueResponseMapper.mapToDto(response));
+    }
+
+    @GetMapping(path = "/{venueId}/auditoriums")
+    public ResponseEntity<List<AuditoriumResponse>> findAuditoriumsByVenue(@PathVariable("venueId") UUID venueId) {
+        List<AuditoriumResponse> auditoriums = auditoriumService
+                .getAuditoriumsByVenue(venueId).stream()
+                .map(auditoriumResponseMapper::mapToDto).toList();
+
+        return ResponseEntity.ok(auditoriums);
     }
 
 }

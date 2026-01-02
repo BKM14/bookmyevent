@@ -1,7 +1,6 @@
 package com.bfhl.bookmyevent.mapper.impl;
 
 import com.bfhl.bookmyevent.domain.dtos.RegisterUserDto;
-import com.bfhl.bookmyevent.domain.dtos.UserResponseDto;
 import com.bfhl.bookmyevent.domain.models.User;
 import com.bfhl.bookmyevent.mapper.Mapper;
 import org.modelmapper.ModelMapper;

@@ -1,7 +1,7 @@
 package com.bfhl.bookmyevent.controller;
 
 import com.bfhl.bookmyevent.domain.dtos.UpdateUserDto;
-import com.bfhl.bookmyevent.domain.dtos.UserResponseDto;
+import com.bfhl.bookmyevent.domain.response.UserResponse;
 import com.bfhl.bookmyevent.domain.models.User;
 import com.bfhl.bookmyevent.mapper.impl.UserResponseMapper;
 import com.bfhl.bookmyevent.service.UserService;
@@ -26,13 +26,13 @@ public class UserController {
     }
 
     @GetMapping(path = "/{id}")
-    public ResponseEntity<UserResponseDto> getUserById(@PathVariable("id") UUID id) {
+    public ResponseEntity<UserResponse> getUserById(@PathVariable("id") UUID id) {
         User response = userService.findUser(id);
         return new ResponseEntity<>(userResponseMapper.mapToDto(response), HttpStatus.FOUND);
     }
 
     @PatchMapping("/update")
-    public ResponseEntity<UserResponseDto> partialUpdate(@AuthenticationPrincipal User user,  @Valid  @RequestBody UpdateUserDto updateUserDto) {
+    public ResponseEntity<UserResponse> partialUpdate(@AuthenticationPrincipal User user, @Valid  @RequestBody UpdateUserDto updateUserDto) {
         User updatedUser = userService.updateUser(user.getId(), updateUserDto);
         return ResponseEntity.status(HttpStatus.OK).body(userResponseMapper.mapToDto(updatedUser));
     }

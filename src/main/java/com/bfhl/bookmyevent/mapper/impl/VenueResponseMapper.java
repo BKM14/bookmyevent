@@ -1,13 +1,13 @@
 package com.bfhl.bookmyevent.mapper.impl;
 
-import com.bfhl.bookmyevent.domain.dtos.VenueResponseDto;
+import com.bfhl.bookmyevent.domain.response.VenueResponse;
 import com.bfhl.bookmyevent.domain.models.Venue;
 import com.bfhl.bookmyevent.mapper.Mapper;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Component;
 
 @Component
-public class VenueResponseMapper implements Mapper<Venue, VenueResponseDto> {
+public class VenueResponseMapper implements Mapper<Venue, VenueResponse> {
 
     private final ModelMapper modelMapper;
 
@@ -16,12 +16,12 @@ public class VenueResponseMapper implements Mapper<Venue, VenueResponseDto> {
     }
 
     @Override
-    public Venue mapToEntity(VenueResponseDto venueResponseDto) {
-        return modelMapper.map(venueResponseDto, Venue.class);
+    public Venue mapToEntity(VenueResponse venueResponse) {
+        return modelMapper.map(venueResponse, Venue.class);
     }
 
     @Override
-    public VenueResponseDto mapToDto(Venue venue) {
-        return modelMapper.map(venue, VenueResponseDto.class);
+    public VenueResponse mapToDto(Venue venue) {
+        return modelMapper.map(venue, VenueResponse.class);
     }
 }

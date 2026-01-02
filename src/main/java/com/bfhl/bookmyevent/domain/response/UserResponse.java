@@ -1,4 +1,4 @@
-package com.bfhl.bookmyevent.domain.dtos;
+package com.bfhl.bookmyevent.domain.response;
 
 import com.bfhl.bookmyevent.domain.enums.Role;
 import lombok.*;
@@ -11,7 +11,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @Getter
 @Setter
-public class UserResponseDto {
+public class UserResponse {
     UUID id;
     String fullName;
     String email;

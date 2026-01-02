@@ -5,17 +5,11 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.util.UUID;
-
 @AllArgsConstructor
 @NoArgsConstructor
 @Getter
 @Setter
-public class VenueResponseDto {
-
-    private UUID id;
+public class PatchAuditoriumDto {
     private String name;
-    private String city;
-    private String address;
-
+    private Integer totalSeats;
 }
