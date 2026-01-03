@@ -1,4 +1,4 @@
-package com.bfhl.bookmyevent.exception;
+package com.bfhl.bookmyevent.exception.venue;
 
 import java.util.UUID;
 

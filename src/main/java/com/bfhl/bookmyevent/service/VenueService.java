@@ -1,7 +1,7 @@
 package com.bfhl.bookmyevent.service;
 
 import com.bfhl.bookmyevent.domain.models.Venue;
-import com.bfhl.bookmyevent.exception.VenueNotFoundException;
+import com.bfhl.bookmyevent.exception.venue.VenueNotFoundException;
 import com.bfhl.bookmyevent.repository.VenueRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

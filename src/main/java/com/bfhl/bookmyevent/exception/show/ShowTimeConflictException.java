@@ -1,4 +1,4 @@
-package com.bfhl.bookmyevent.exception;
+package com.bfhl.bookmyevent.exception.show;
 
 import java.time.LocalDateTime;
 import java.util.UUID;

@@ -1,7 +1,7 @@
 package com.bfhl.bookmyevent.service;
 
 import com.bfhl.bookmyevent.domain.models.Event;
-import com.bfhl.bookmyevent.exception.EventNotFoundException;
+import com.bfhl.bookmyevent.exception.event.EventNotFoundException;
 import com.bfhl.bookmyevent.repository.EventRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.data.domain.Page;

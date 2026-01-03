@@ -1,6 +1,11 @@
 package com.bfhl.bookmyevent.exception;
 
+import com.bfhl.bookmyevent.exception.auditorium.*;
+import com.bfhl.bookmyevent.exception.event.*;
+import com.bfhl.bookmyevent.exception.seat.*;
+import com.bfhl.bookmyevent.exception.show.*;
 import com.bfhl.bookmyevent.exception.user.*;
+import com.bfhl.bookmyevent.exception.venue.*;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -111,7 +116,7 @@ public class GlobalExceptionHandler {
         }
 
         return ResponseEntity.badRequest().body(
-                new ApiError("Request body is invalid", HttpStatus.BAD_REQUEST.value())
+                new ApiError("Request body is invalid: " + cause, HttpStatus.BAD_REQUEST.value())
         );
     }
 
@@ -132,6 +137,20 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ShowTimeInPastException.class)
     public ResponseEntity<ApiError> handleShowTimeInPast(ShowTimeInPastException ex) {
         HttpStatus httpStatus = HttpStatus.BAD_REQUEST;
+        return ResponseEntity.status(httpStatus)
+                .body(new ApiError(ex.getMessage(), httpStatus.value()));
+    }
+
+    @ExceptionHandler(SeatNotFoundException.class)
+    public ResponseEntity<ApiError> handleSeatNotFound(SeatNotFoundException ex) {
+        HttpStatus httpStatus = HttpStatus.NOT_FOUND;
+        return ResponseEntity.status(httpStatus)
+                .body(new ApiError(ex.getMessage(), httpStatus.value()));
+    }
+
+    @ExceptionHandler(SeatConflictException.class)
+    public ResponseEntity<ApiError> handleSeatConflict(SeatConflictException ex) {
+        HttpStatus httpStatus = HttpStatus.CONFLICT;
         return ResponseEntity.status(httpStatus)
                 .body(new ApiError(ex.getMessage(), httpStatus.value()));
     }
