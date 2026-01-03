@@ -1,6 +1,7 @@
 package com.bfhl.bookmyevent.domain.models;
 
 import com.bfhl.bookmyevent.domain.enums.SeatCategory;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -25,13 +26,16 @@ public class Seat {
     private UUID id;
 
     @Column(nullable = false, name = "row_label")
+    @JsonProperty("row_label")
     private String rowLabel;
 
     @Column(nullable = false, name = "seat_number")
-    private int seatNumber;
+    @JsonProperty("seat_number")
+    private Integer seatNumber;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
+    @JsonProperty("seat_category")
     private SeatCategory seatCategory;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

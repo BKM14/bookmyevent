@@ -4,6 +4,7 @@ import com.bfhl.bookmyevent.domain.dtos.CreateAuditoriumDto;
 import com.bfhl.bookmyevent.domain.dtos.PatchAuditoriumDto;
 import com.bfhl.bookmyevent.domain.models.Auditorium;
 import com.bfhl.bookmyevent.domain.response.AuditoriumResponse;
+import com.bfhl.bookmyevent.domain.response.SeatResponse;
 import com.bfhl.bookmyevent.mapper.impl.AuditoriumPatchMapper;
 import com.bfhl.bookmyevent.mapper.impl.AuditoriumResponseMapper;
 import com.bfhl.bookmyevent.service.AuditoriumService;
@@ -13,6 +14,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -49,4 +51,11 @@ public class AuditoriumController {
         auditoriumService.deleteAuditorium(id);
         return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
+
+    @GetMapping("/{id}/seats")
+    @PreAuthorize("hasRole('USER')")
+    public ResponseEntity<List<SeatResponse>> getSeatsByAuditorium(@PathVariable("id") UUID auditoriumId) {
+        return ResponseEntity.ok(auditoriumService.getSeatsByAuditorium(auditoriumId).stream().map(SeatController::seatToSeatResponse).toList());
+    }
+
 }

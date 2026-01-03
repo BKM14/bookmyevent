@@ -2,11 +2,13 @@ package com.bfhl.bookmyevent.service;
 
 import com.bfhl.bookmyevent.domain.dtos.CreateAuditoriumDto;
 import com.bfhl.bookmyevent.domain.models.Auditorium;
+import com.bfhl.bookmyevent.domain.models.Seat;
 import com.bfhl.bookmyevent.domain.models.Venue;
-import com.bfhl.bookmyevent.exception.VenueNotFoundException;
-import com.bfhl.bookmyevent.exception.user.AuditoriumNotFoundException;
+import com.bfhl.bookmyevent.exception.venue.VenueNotFoundException;
+import com.bfhl.bookmyevent.exception.auditorium.AuditoriumNotFoundException;
 import com.bfhl.bookmyevent.mapper.impl.CreateAuditoriumMapper;
 import com.bfhl.bookmyevent.repository.AuditoriumRepository;
+import com.bfhl.bookmyevent.repository.SeatRepository;
 import com.bfhl.bookmyevent.repository.VenueRepository;
 import org.springframework.stereotype.Service;
 
@@ -19,11 +21,13 @@ public class AuditoriumService {
     private final AuditoriumRepository auditoriumRepository;
     private final VenueRepository venueRepository;
     private final CreateAuditoriumMapper createAuditoriumMapper;
+    private final SeatRepository seatRepository;
 
-    public AuditoriumService(AuditoriumRepository auditoriumRepository, VenueRepository venueRepository, CreateAuditoriumMapper createAuditoriumMapper) {
+    public AuditoriumService(AuditoriumRepository auditoriumRepository, VenueRepository venueRepository, CreateAuditoriumMapper createAuditoriumMapper, SeatRepository seatRepository) {
         this.auditoriumRepository = auditoriumRepository;
         this.venueRepository = venueRepository;
         this.createAuditoriumMapper = createAuditoriumMapper;
+        this.seatRepository = seatRepository;
     }
 
     public Auditorium createAuditorium(CreateAuditoriumDto createAuditoriumDto) {
@@ -36,6 +40,10 @@ public class AuditoriumService {
 
     public List<Auditorium> getAuditoriumsByVenue(UUID venueId) {
         return auditoriumRepository.findAllByVenue_Id(venueId);
+    }
+
+    public List<Seat> getSeatsByAuditorium(UUID auditoriumId) {
+        return seatRepository.findAllByAuditorium_Id(auditoriumId);
     }
 
     public Auditorium patchAuditorium(UUID id, Auditorium auditorium) {
@@ -55,7 +63,7 @@ public class AuditoriumService {
         auditoriumRepository.deleteById(id);
     }
 
-    private Auditorium getAuditoriumOrThrow(UUID auditoriumId) {
+    public Auditorium getAuditoriumOrThrow(UUID auditoriumId) {
         return auditoriumRepository.findById(auditoriumId).orElseThrow(() -> new AuditoriumNotFoundException(auditoriumId));
     }
 }
