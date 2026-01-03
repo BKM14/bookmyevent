@@ -1,7 +1,7 @@
 package com.bfhl.bookmyevent.service;
 
-import com.bfhl.bookmyevent.domain.dtos.CreateShowDto;
-import com.bfhl.bookmyevent.domain.dtos.PatchShowDto;
+import com.bfhl.bookmyevent.domain.dtos.show.CreateShowDto;
+import com.bfhl.bookmyevent.domain.dtos.show.PatchShowDto;
 import com.bfhl.bookmyevent.domain.models.Auditorium;
 import com.bfhl.bookmyevent.domain.models.Event;
 import com.bfhl.bookmyevent.domain.models.Show;

@@ -1,12 +1,12 @@
 package com.bfhl.bookmyevent.service;
 
-import com.bfhl.bookmyevent.domain.dtos.CreateAuditoriumDto;
+import com.bfhl.bookmyevent.domain.dtos.auditorium.CreateAuditoriumDto;
 import com.bfhl.bookmyevent.domain.models.Auditorium;
 import com.bfhl.bookmyevent.domain.models.Seat;
 import com.bfhl.bookmyevent.domain.models.Venue;
 import com.bfhl.bookmyevent.exception.venue.VenueNotFoundException;
 import com.bfhl.bookmyevent.exception.auditorium.AuditoriumNotFoundException;
-import com.bfhl.bookmyevent.mapper.impl.CreateAuditoriumMapper;
+import com.bfhl.bookmyevent.mapper.impl.auditorium.CreateAuditoriumMapper;
 import com.bfhl.bookmyevent.repository.AuditoriumRepository;
 import com.bfhl.bookmyevent.repository.SeatRepository;
 import com.bfhl.bookmyevent.repository.VenueRepository;

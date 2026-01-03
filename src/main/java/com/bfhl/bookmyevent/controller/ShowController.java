@@ -1,10 +1,10 @@
 package com.bfhl.bookmyevent.controller;
 
-import com.bfhl.bookmyevent.domain.dtos.CreateShowDto;
-import com.bfhl.bookmyevent.domain.dtos.PatchShowDto;
+import com.bfhl.bookmyevent.domain.dtos.show.CreateShowDto;
+import com.bfhl.bookmyevent.domain.dtos.show.PatchShowDto;
 import com.bfhl.bookmyevent.domain.models.Show;
 import com.bfhl.bookmyevent.domain.response.ShowResponse;
-import com.bfhl.bookmyevent.mapper.impl.ShowResponseMapper;
+import com.bfhl.bookmyevent.mapper.impl.show.ShowResponseMapper;
 import com.bfhl.bookmyevent.service.ShowService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;

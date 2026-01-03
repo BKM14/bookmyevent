@@ -1,7 +1,7 @@
 package com.bfhl.bookmyevent.controller;
 
-import com.bfhl.bookmyevent.domain.dtos.CreateSeatDto;
-import com.bfhl.bookmyevent.domain.dtos.PatchSeatDto;
+import com.bfhl.bookmyevent.domain.dtos.seat.CreateSeatDto;
+import com.bfhl.bookmyevent.domain.dtos.seat.PatchSeatDto;
 import com.bfhl.bookmyevent.domain.models.Auditorium;
 import com.bfhl.bookmyevent.domain.models.Seat;
 import com.bfhl.bookmyevent.domain.response.SeatResponse;

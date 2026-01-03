@@ -1,14 +1,14 @@
 package com.bfhl.bookmyevent.controller;
 
-import com.bfhl.bookmyevent.domain.dtos.PatchVenueDto;
-import com.bfhl.bookmyevent.domain.dtos.RegisterVenueDto;
+import com.bfhl.bookmyevent.domain.dtos.venue.PatchVenueDto;
+import com.bfhl.bookmyevent.domain.dtos.venue.RegisterVenueDto;
 import com.bfhl.bookmyevent.domain.response.AuditoriumResponse;
 import com.bfhl.bookmyevent.domain.response.VenueResponse;
 import com.bfhl.bookmyevent.domain.models.Venue;
-import com.bfhl.bookmyevent.mapper.impl.AuditoriumResponseMapper;
-import com.bfhl.bookmyevent.mapper.impl.VenueCreateMapper;
-import com.bfhl.bookmyevent.mapper.impl.VenuePatchMapper;
-import com.bfhl.bookmyevent.mapper.impl.VenueResponseMapper;
+import com.bfhl.bookmyevent.mapper.impl.auditorium.AuditoriumResponseMapper;
+import com.bfhl.bookmyevent.mapper.impl.venue.VenueCreateMapper;
+import com.bfhl.bookmyevent.mapper.impl.venue.VenuePatchMapper;
+import com.bfhl.bookmyevent.mapper.impl.venue.VenueResponseMapper;
 import com.bfhl.bookmyevent.service.AuditoriumService;
 import com.bfhl.bookmyevent.service.VenueService;
 import com.bfhl.bookmyevent.util.StringToUuid;

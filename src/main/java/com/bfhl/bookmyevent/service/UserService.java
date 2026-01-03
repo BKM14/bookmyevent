@@ -1,6 +1,6 @@
 package com.bfhl.bookmyevent.service;
 
-import com.bfhl.bookmyevent.domain.dtos.UpdateUserDto;
+import com.bfhl.bookmyevent.domain.dtos.user.UpdateUserDto;
 import com.bfhl.bookmyevent.domain.models.User;
 import com.bfhl.bookmyevent.exception.user.EmailAlreadyExistsException;
 import com.bfhl.bookmyevent.exception.user.MobileAlreadyExistsException;

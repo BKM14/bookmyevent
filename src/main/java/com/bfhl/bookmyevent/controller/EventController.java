@@ -1,14 +1,14 @@
 package com.bfhl.bookmyevent.controller;
 
-import com.bfhl.bookmyevent.domain.dtos.CreateEventDto;
-import com.bfhl.bookmyevent.domain.dtos.PatchEventDto;
+import com.bfhl.bookmyevent.domain.dtos.event.CreateEventDto;
+import com.bfhl.bookmyevent.domain.dtos.event.PatchEventDto;
 import com.bfhl.bookmyevent.domain.models.Event;
 import com.bfhl.bookmyevent.domain.response.EventResponse;
 import com.bfhl.bookmyevent.domain.response.ShowResponse;
-import com.bfhl.bookmyevent.mapper.impl.CreateEventMapper;
-import com.bfhl.bookmyevent.mapper.impl.EventResponseMapper;
-import com.bfhl.bookmyevent.mapper.impl.PatchEventMapper;
-import com.bfhl.bookmyevent.mapper.impl.ShowResponseMapper;
+import com.bfhl.bookmyevent.mapper.impl.event.CreateEventMapper;
+import com.bfhl.bookmyevent.mapper.impl.event.EventResponseMapper;
+import com.bfhl.bookmyevent.mapper.impl.event.PatchEventMapper;
+import com.bfhl.bookmyevent.mapper.impl.show.ShowResponseMapper;
 import com.bfhl.bookmyevent.service.EventService;
 import com.bfhl.bookmyevent.service.ShowService;
 import jakarta.validation.Valid;

@@ -1,12 +1,12 @@
 package com.bfhl.bookmyevent.controller;
 
-import com.bfhl.bookmyevent.domain.dtos.CreateAuditoriumDto;
-import com.bfhl.bookmyevent.domain.dtos.PatchAuditoriumDto;
+import com.bfhl.bookmyevent.domain.dtos.auditorium.CreateAuditoriumDto;
+import com.bfhl.bookmyevent.domain.dtos.auditorium.PatchAuditoriumDto;
 import com.bfhl.bookmyevent.domain.models.Auditorium;
 import com.bfhl.bookmyevent.domain.response.AuditoriumResponse;
 import com.bfhl.bookmyevent.domain.response.SeatResponse;
-import com.bfhl.bookmyevent.mapper.impl.AuditoriumPatchMapper;
-import com.bfhl.bookmyevent.mapper.impl.AuditoriumResponseMapper;
+import com.bfhl.bookmyevent.mapper.impl.auditorium.AuditoriumPatchMapper;
+import com.bfhl.bookmyevent.mapper.impl.auditorium.AuditoriumResponseMapper;
 import com.bfhl.bookmyevent.service.AuditoriumService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
