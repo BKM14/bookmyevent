@@ -9,6 +9,7 @@ import com.bfhl.bookmyevent.domain.models.Venue;
 import com.bfhl.bookmyevent.repository.EventRepository;
 import com.bfhl.bookmyevent.repository.ShowRepository;
 import com.bfhl.bookmyevent.repository.VenueRepository;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
@@ -44,6 +45,7 @@ public class SearchService {
 
     }
 
+    @Cacheable(value = "venueShows", key = "#venueId + '_' + T(java.time.LocalDateTime).now().toLocalDate() + '_' + #startTime.hour + '_' + #endTime.hour")
     public List<Show> getShowsByVenueAndTime(UUID venueId, LocalDateTime startRange, LocalDateTime endRange) {
         return showRepository.findAllByVenueAndTime(venueId, startRange, endRange);
     }

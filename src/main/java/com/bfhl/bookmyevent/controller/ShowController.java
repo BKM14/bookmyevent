@@ -13,6 +13,7 @@ import com.bfhl.bookmyevent.mapper.impl.show.ShowResponseMapper;
 import com.bfhl.bookmyevent.service.ShowSeatService;
 import com.bfhl.bookmyevent.service.ShowService;
 import jakarta.validation.Valid;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -72,6 +73,7 @@ public class ShowController {
     }
 
     @GetMapping("/{showId}/seats")
+    @Cacheable(value = "showSeats", key = "#showId", unless = "#result.isEmpty()")
     public ResponseEntity<List<ShowSeatResponse>> getShowSeatForShow(@PathVariable("showId") UUID showId) {
         List<ShowSeat> showSeatList = showSeatService.getAllSeatsForShow(showId);
         List<ShowSeatResponse> response = showSeatList.stream().map(this::showSeatToShowSeatResponse).toList();
@@ -79,6 +81,7 @@ public class ShowController {
     }
 
     @GetMapping("/{showId}/details")
+    @Cacheable(value = "showDetails", key = "#showId")
     public ResponseEntity<ShowResponseDetails> getShowDetails(@PathVariable UUID showId) {
         Show show = showService.findWithVenue(showId);
         List<ShowSeatResponse> showSeatsList = showSeatService.getAllSeatsForShow(showId).stream().map(this::showSeatToShowSeatResponse).toList();

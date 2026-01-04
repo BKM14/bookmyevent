@@ -40,9 +40,4 @@ public class BookingController {
     public ResponseEntity<List<BookingResponse>> getUserBookings(@AuthenticationPrincipal User user) {
         return ResponseEntity.ok(bookingService.getUserBookings(user));
     }
-
-    @PatchMapping("/{id}/confirm")
-    public ResponseEntity<BookingResponse> confirmBooking(@AuthenticationPrincipal User user, @PathVariable UUID id) {
-        return ResponseEntity.ok(bookingService.confirmBooking(id, user));
-    }
 }

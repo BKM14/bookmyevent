@@ -14,6 +14,7 @@ import com.bfhl.bookmyevent.repository.BookedSeatRepository;
 import com.bfhl.bookmyevent.repository.BookingRepository;
 import com.bfhl.bookmyevent.repository.ShowRepository;
 import com.bfhl.bookmyevent.repository.ShowSeatRepository;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -92,6 +93,7 @@ public class BookingService {
     }
 
     @Transactional
+    @CacheEvict(value = "showSeats", key = "#booking.show.id")
     public void confirmBookingViaWebhook(UUID bookingId) {
         Booking booking = getBookingOrThrow(bookingId);
 

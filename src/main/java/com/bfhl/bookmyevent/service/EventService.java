@@ -4,6 +4,7 @@ import com.bfhl.bookmyevent.domain.models.Event;
 import com.bfhl.bookmyevent.exception.event.EventNotFoundException;
 import com.bfhl.bookmyevent.repository.EventRepository;
 import jakarta.transaction.Transactional;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -19,6 +20,7 @@ public class EventService {
         this.eventRepository = eventRepository;
     }
 
+    @CacheEvict(value = {"events", "eventSearch"}, allEntries = true)
     public Event createEvent(Event event) {
         return eventRepository.save(event);
     }
@@ -28,6 +30,7 @@ public class EventService {
     }
 
     @Transactional
+    @CacheEvict(value = {"eventSearch", "eventShows"}, key = "#id + '_*'")
     public Event patchEvent(UUID id, Event event) {
         Event existing = getEventOrThrow(id);
         if (event.getTitle() != null) existing.setTitle(event.getTitle());
@@ -41,6 +44,7 @@ public class EventService {
     }
 
     @Transactional
+    @CacheEvict(value = {"events", "eventSearch", "eventShows"}, allEntries = true)
     public void deleteEvent(UUID id) {
         getEventOrThrow(id);
         eventRepository.deleteById(id);

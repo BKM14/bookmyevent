@@ -9,6 +9,7 @@ import com.bfhl.bookmyevent.domain.response.EventResponse;
 import com.bfhl.bookmyevent.domain.response.ShowByVenueAndTimeResponse;
 import com.bfhl.bookmyevent.domain.response.VenueResponse;
 import com.bfhl.bookmyevent.service.SearchService;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
@@ -34,6 +35,7 @@ public class SearchController {
     }
 
     @GetMapping("/events")
+    @Cacheable(value = "eventSearch", key = "#city + '_' + #genre + '_' + #language + '_' + #start + '_' + #end + '_' + #pageable.pageNumber + '_' + #pageable.pageSize")
     public ResponseEntity<Page<EventResponse>> searchEvent(
             @RequestParam(required = false) String city,
             @RequestParam(required = false) Genre genre,
@@ -47,6 +49,7 @@ public class SearchController {
     }
 
     @GetMapping("/shows")
+    @Cacheable(value = "venueShows", key = "#venueId + '_' + #startTime + '_' + #endTime")
     public ResponseEntity<List<ShowByVenueAndTimeResponse>> getShowsByVenueAndTime(
             @RequestParam UUID venueId,
             @RequestParam LocalDateTime startTime,
@@ -58,6 +61,7 @@ public class SearchController {
     }
 
     @GetMapping("/venues")
+    @Cacheable(value = "venueSearch", key = "#city + '_' + #name + '_page_' + #pageable.pageNumber + '_' + #pageable.pageSize")
     public ResponseEntity<Page<VenueResponse>> getVenuesByCity(
             @RequestParam String city,
             @RequestParam(required = false) String name,

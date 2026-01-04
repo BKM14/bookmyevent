@@ -12,6 +12,7 @@ import com.bfhl.bookmyevent.mapper.impl.show.ShowResponseMapper;
 import com.bfhl.bookmyevent.service.EventService;
 import com.bfhl.bookmyevent.service.ShowService;
 import jakarta.validation.Valid;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -51,6 +52,7 @@ public class EventController {
     }
 
     @GetMapping
+    @Cacheable(value = "events", key = "'all_page_' + #pageable.pageNumber + '_' + #pageable.pageSize")
     public ResponseEntity<Page<EventResponse>> listPaginatedEvents(Pageable pageable) {
         Page<EventResponse> response = eventService.listPaginatedEvents(pageable).map(eventResponseMapper::mapToDto);
         return ResponseEntity.ok(response);
@@ -72,6 +74,7 @@ public class EventController {
     }
 
     @GetMapping("/{eventId}/shows")
+    @Cacheable(value = "eventShows", key = "#eventId + '_page_' + #pageable.pageNumber + '_' + #pageable.pageSize")
     public ResponseEntity<Page<ShowResponse>> listPaginatedShowsByEvent(@PathVariable UUID eventId, Pageable pageable) {
         Page<ShowResponse> response = showService.listPaginatedShowsByEventId(eventId, pageable).map(showResponseMapper::mapToDto);
         return ResponseEntity.ok(response);

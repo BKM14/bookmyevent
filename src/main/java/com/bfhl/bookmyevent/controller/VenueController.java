@@ -13,6 +13,7 @@ import com.bfhl.bookmyevent.service.AuditoriumService;
 import com.bfhl.bookmyevent.service.VenueService;
 import com.bfhl.bookmyevent.util.StringToUuid;
 import jakarta.validation.Valid;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -54,6 +55,7 @@ public class VenueController {
     }
 
     @GetMapping
+    @Cacheable(value = "venues", key = "'all_page_' + #pageable.pageNumber + '_' + #pageable.pageSize")
     public ResponseEntity<Page<VenueResponse>> paginatedVenues(Pageable pageable) {
         Page<VenueResponse> venues = venueService.listPaginatedVenues(pageable).map(venueResponseMapper::mapToDto);
         return ResponseEntity.status(HttpStatus.OK).body(venues);
@@ -76,6 +78,7 @@ public class VenueController {
     }
 
     @GetMapping(path = "/{venueId}/auditoriums")
+    @Cacheable(value = "venueAuditoriums", key = "#venueId")
     public ResponseEntity<List<AuditoriumResponse>> findAuditoriumsByVenue(@PathVariable("venueId") UUID venueId) {
         List<AuditoriumResponse> auditoriums = auditoriumService
                 .getAuditoriumsByVenue(venueId).stream()

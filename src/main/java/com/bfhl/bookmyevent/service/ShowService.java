@@ -11,6 +11,7 @@ import com.bfhl.bookmyevent.exception.auditorium.AuditoriumNotFoundException;
 import com.bfhl.bookmyevent.repository.AuditoriumRepository;
 import com.bfhl.bookmyevent.repository.EventRepository;
 import com.bfhl.bookmyevent.repository.ShowRepository;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -41,6 +42,7 @@ public class ShowService {
     }
 
     @Transactional
+    @CacheEvict(value = {"eventShows", "venueShows", "showSeats", "showDetails"}, allEntries = true)
     public Show createShow(CreateShowDto createShowDto) {
         Event event = getEventOrThrow(createShowDto.getEventId());
         Auditorium auditorium = getAuditoriumOrThrow(createShowDto.getAuditoriumId());
@@ -77,6 +79,8 @@ public class ShowService {
     }
 
     @Transactional
+    @CacheEvict(value = {"eventShows", "venueShows", "showSeats", "showDetails"},
+            key = "#id + '_*'")
     public Show patchShow(UUID showId, PatchShowDto patchShowDto) {
         Show existingShow = getShowOrThrow(showId);
 
