@@ -35,6 +35,10 @@ public class ShowSeatService {
         this.seatRepository = seatRepository;
     }
 
+    public List<ShowSeat> getAllSeatsForShow(UUID showId) {
+        return showSeatRepository.findAllSeatsByShow_Id(showId);
+    }
+
     @Transactional
     public List<ShowSeatResponse> bulkCreateSeatsForShow(CreateShowSeatBulkDto createShowSeatBulkDto) {
         validateShowSeatForPricesAndDuplicates(createShowSeatBulkDto.getShowId(), createShowSeatBulkDto.getShowSeats());

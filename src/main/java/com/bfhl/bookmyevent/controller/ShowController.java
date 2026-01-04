@@ -4,10 +4,13 @@ import com.bfhl.bookmyevent.domain.dtos.show.CreateShowDto;
 import com.bfhl.bookmyevent.domain.dtos.show.PatchShowDto;
 import com.bfhl.bookmyevent.domain.models.Show;
 import com.bfhl.bookmyevent.domain.models.ShowSeat;
+import com.bfhl.bookmyevent.domain.models.Venue;
 import com.bfhl.bookmyevent.domain.response.ShowResponse;
+import com.bfhl.bookmyevent.domain.response.ShowResponseDetails;
 import com.bfhl.bookmyevent.domain.response.ShowSeatResponse;
+import com.bfhl.bookmyevent.domain.response.VenueResponse;
 import com.bfhl.bookmyevent.mapper.impl.show.ShowResponseMapper;
-import com.bfhl.bookmyevent.repository.ShowSeatRepository;
+import com.bfhl.bookmyevent.service.ShowSeatService;
 import com.bfhl.bookmyevent.service.ShowService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -25,12 +28,12 @@ public class ShowController {
 
     private final ShowService showService;
     private final ShowResponseMapper showResponseMapper;
-    private final ShowSeatRepository showSeatRepository;
+    private final ShowSeatService showSeatService;
 
-    public ShowController(ShowService showService, ShowResponseMapper showResponseMapper, ShowSeatRepository showSeatRepository) {
+    public ShowController(ShowService showService, ShowResponseMapper showResponseMapper, ShowSeatService showSeatService) {
         this.showService = showService;
         this.showResponseMapper = showResponseMapper;
-        this.showSeatRepository = showSeatRepository;
+        this.showSeatService = showSeatService;
     }
 
     @PostMapping
@@ -70,9 +73,17 @@ public class ShowController {
 
     @GetMapping("/{showId}/seats")
     public ResponseEntity<List<ShowSeatResponse>> getShowSeatForShow(@PathVariable("showId") UUID showId) {
-        List<ShowSeat> showSeatList = showSeatRepository.findAllSeatsByShow_Id(showId);
+        List<ShowSeat> showSeatList = showSeatService.getAllSeatsForShow(showId);
         List<ShowSeatResponse> response = showSeatList.stream().map(this::showSeatToShowSeatResponse).toList();
         return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/{showId}/details")
+    public ResponseEntity<ShowResponseDetails> getShowDetails(@PathVariable UUID showId) {
+        Show show = showService.findWithVenue(showId);
+        List<ShowSeatResponse> showSeatsList = showSeatService.getAllSeatsForShow(showId).stream().map(this::showSeatToShowSeatResponse).toList();
+        ShowResponseDetails showResponseDetails = showToShowResponseDetails(show, show.getAuditorium().getVenue(), showSeatsList);
+        return ResponseEntity.ok(showResponseDetails);
     }
 
     public ShowSeatResponse showSeatToShowSeatResponse(ShowSeat showSeat) {
@@ -82,6 +93,24 @@ public class ShowController {
                 .status(showSeat.getStatus())
                 .price(showSeat.getPrice())
                 .id(showSeat.getId())
+                .build();
+    }
+
+    public ShowResponseDetails showToShowResponseDetails(Show show, Venue venue, List<ShowSeatResponse> showSeatList) {
+        return ShowResponseDetails.builder()
+                .startTime(show.getStartTime())
+                .endTime(show.getEndTime())
+                .venue(venueToVenueResponse(venue))
+                .showSeatList(showSeatList)
+                .build();
+    }
+
+    public VenueResponse venueToVenueResponse(Venue venue) {
+        return VenueResponse.builder()
+                .id(venue.getId())
+                .city(venue.getCity())
+                .address(venue.getAddress())
+                .name(venue.getName())
                 .build();
     }
 

@@ -45,9 +45,9 @@ public class BookingService {
         List<ShowSeat> seatsForShow = showSeatRepository.findByIdInAndStatus(showSeatList, SeatStatus.AVAILABLE, createBookingDto.getShowId());
         if (seatsForShow.size() != showSeatList.size()) throw new ShowSeatNotAvailableException();
 
+        seatsForShow.forEach(showSeat -> showSeat.setStatus(SeatStatus.LOCKED));
         Booking booking = createBookingDtoToBooking(createBookingDto, user);
         Booking savedBooking = bookingRepository.save(booking);
-        seatsForShow.forEach(showSeat -> showSeat.setStatus(SeatStatus.BOOKED));
 
         List<BookedSeat> seatsToSave = new ArrayList<>();
         seatsForShow.forEach(showSeat -> {

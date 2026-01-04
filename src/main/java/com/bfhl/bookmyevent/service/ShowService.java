@@ -36,6 +36,10 @@ public class ShowService {
         this.clock = clock;
     }
 
+    public Show findWithVenue(UUID showId) {
+        return showRepository.findWithVenue(showId).orElseThrow(() -> new ShowNotFoundException(showId));
+    }
+
     @Transactional
     public Show createShow(CreateShowDto createShowDto) {
         Event event = getEventOrThrow(createShowDto.getEventId());

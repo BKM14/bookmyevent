@@ -3,10 +3,7 @@ package com.bfhl.bookmyevent.domain.response;
 import com.bfhl.bookmyevent.domain.enums.Genre;
 import com.bfhl.bookmyevent.domain.enums.Language;
 import com.bfhl.bookmyevent.domain.enums.Rating;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.util.UUID;
 
@@ -14,6 +11,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @Getter
 @Setter
+@Builder
 public class EventResponse {
     private UUID id;
     private String title;
