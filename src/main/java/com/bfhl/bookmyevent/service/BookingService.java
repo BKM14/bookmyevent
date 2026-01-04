@@ -73,15 +73,6 @@ public class BookingService {
         return bookings.stream().map(this::bookingToBookingResponse).toList();
     }
 
-    @Transactional
-    public BookingResponse confirmBooking(UUID bookingId, User user) {
-        Booking booking = getBookingOrThrow(bookingId, user);
-        if (booking.getStatus().equals(BookingStatus.CONFIRMED)) throw new BookingAlreadyConfirmedException(bookingId, user.getId());
-
-        booking.setStatus(BookingStatus.CONFIRMED);
-        return bookingToBookingResponse(bookingRepository.save(booking));
-    }
-
     public Booking createBookingDtoToBooking(CreateBookingDto createBookingDto, User user) {
         return Booking.builder()
                 .show(getShowOrThrow(createBookingDto.getShowId()))
@@ -100,6 +91,22 @@ public class BookingService {
                 .build();
     }
 
+    @Transactional
+    public void confirmBookingViaWebhook(UUID bookingId) {
+        Booking booking = getBookingOrThrow(bookingId);
+
+        if (booking.getStatus().equals(BookingStatus.CONFIRMED)) throw new BookingAlreadyConfirmedException(bookingId, booking.getUser().getId());
+
+        booking.setStatus(BookingStatus.CONFIRMED);
+        bookingRepository.save(booking);
+
+        List<BookedSeat> bookedSeats = bookedSeatRepository.findAllByBooking_Id(bookingId);
+        List<ShowSeat> seatsToUpdate = bookedSeats.stream().map(BookedSeat::getShowSeat).toList();
+
+        seatsToUpdate.forEach(showSeat -> showSeat.setStatus(SeatStatus.BOOKED));
+        showSeatRepository.saveAll(seatsToUpdate);
+    }
+
     private Show getShowOrThrow(UUID id) {
         return showRepository.findById(id).orElseThrow(() -> new ShowNotFoundException(id));
     }
@@ -107,6 +114,10 @@ public class BookingService {
     private Booking getBookingOrThrow(UUID id, User user) {
         return bookingRepository.findByIdAndUser_Id(id, user.getId())
                 .orElseThrow(() -> new BookingNotFoundException(id, user.getId()));
+    }
+
+    private Booking getBookingOrThrow(UUID id) {
+        return bookingRepository.findById(id).orElseThrow(() -> new BookingNotFoundException(id, null));
     }
 
 }

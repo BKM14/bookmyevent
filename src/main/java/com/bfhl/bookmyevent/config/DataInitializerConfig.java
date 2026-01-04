@@ -23,7 +23,17 @@ public class DataInitializerConfig {
                         .passwordHash(passwordEncoder.encode(System.getenv("BME_ADMIN_PASSWORD")))
                         .build();
 
+                User bank = User.builder()
+                        .email(System.getenv("BME_BANK_EMAIL"))
+                        .fullName("BANK")
+                        .mobile("9876543212")
+                        .role(Role.BANK)
+                        .passwordHash(passwordEncoder.encode(System.getenv("BME_BANK_PASSWORD")))
+                        .build();
+
+
                 userRepository.save(admin);
+                userRepository.save(bank);
             }
         };
 
