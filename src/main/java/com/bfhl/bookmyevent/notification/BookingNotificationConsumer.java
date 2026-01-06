@@ -19,8 +19,7 @@ public class BookingNotificationConsumer {
 
     @KafkaListener(
             topics = "booking.confirmed",
-            groupId = "notification-service",
-            errorHandler = "kafkaDefaultErrorHandler"
+            groupId = "notification-service"
     )
     public void handle(BookingConfirmedEvent bookingConfirmedEvent, Acknowledgment acknowledgment) {
         try {
